@@ -1,23 +1,5 @@
 # wazuh-powershell-detection-lab
-Hands-on SOC detection engineering lab in Wazuh SIEM covering Windows process creation (4688 / rule 67027) and PowerShell Script Block logging (4104 / rule 91816), log forwarding configuration, false-positive tuning, and local Qwen LLM analysis.
-
-
-
-wazuh-powershell-detection-lab/
-├── README.md
-├── config/
-│   └── ossec-agent-powershell-localfile.xml
-├── samples/
-│   ├── sanitized-4688-67027-event.json
-│   └── sanitized-4104-91816-event.json
-├── tuning/
-│   └── qwen-false-positive-notes.md
-└── docs/
-    └── lab-verification-log.md
-
-
-
-
+Hands-on SOC detection engineering lab in Wazuh SIEM covering Windows process creation (4688 / rule 67027) and PowerShell Script Block logging (4104 / rule 91816), log forwarding configuration, false-positive tuning, and local Qwen LLM analysis
 
 
 # PowerShell Script Block & Process Execution Detection Lab (Wazuh SIEM)
