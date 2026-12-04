@@ -1,0 +1,70 @@
+{
+  "_index": "wazuh-alerts-4.x-lab",
+  "_id": "sanitized-4688-67027-001",
+  "_score": null,
+  "_source": {
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "192.168.1.217",
+      "name": "DC01",
+      "id": "001"
+    },
+    "manager": {
+      "name": "wazuh-server"
+    },
+    "data": {
+      "win": {
+        "eventdata": {
+          "subjectLogonId": "0x3e7",
+          "parentProcessName": "C:\\\\Windows\\\\System32\\\\svchost.exe",
+          "subjectDomainName": "LABDOMAIN",
+          "tokenElevationType": "%%1936",
+          "newProcessId": "0x1e1c",
+          "mandatoryLabel": "S-1-16-16384",
+          "newProcessName": "C:\\\\Windows\\\\System32\\\\provtool.exe",
+          "targetLogonId": "0x0",
+          "subjectUserSid": "S-1-5-18",
+          "processId": "0x748",
+          "commandLine": "\"C:\\\\WINDOWS\\\\system32\\\\ProvTool.exe\" /turn 5 /source LogonIdleTask",
+          "targetUserSid": "S-1-0-0",
+          "subjectUserName": "DC01$"
+        },
+        "system": {
+          "eventID": "4688",
+          "keywords": "0x8020000000000000",
+          "providerGuid": "{54849625-5478-4994-a5ba-3e3b0328c30d}",
+          "level": "0",
+          "channel": "Security",
+          "opcode": "0",
+          "version": "2",
+          "systemTime": "2026-12-03T21:38:37.3710312Z",
+          "eventRecordID": "95450",
+          "threadID": "4824",
+          "computer": "dc01.lab.local",
+          "task": "13312",
+          "processID": "4",
+          "severityValue": "AUDIT_SUCCESS",
+          "providerName": "Microsoft-Windows-Security-Auditing"
+        }
+      }
+    },
+    "rule": {
+      "firedtimes": 469,
+      "mail": false,
+      "level": 3,
+      "description": "A process was created.",
+      "groups": [
+        "windows",
+        "WEF"
+      ],
+      "id": "67027"
+    },
+    "location": "EventChannel",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "timestamp": "2026-12-03T21:38:37.884+0000"
+  }
+}
