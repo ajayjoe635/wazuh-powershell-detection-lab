@@ -1,0 +1,72 @@
+{
+  "_index": "wazuh-alerts-4.x-lab",
+  "_id": "sanitized-4104-91816-001",
+  "_score": null,
+  "_source": {
+    "input": {
+      "type": "log"
+    },
+    "agent": {
+      "ip": "192.168.1.217",
+      "name": "DC01",
+      "id": "001"
+    },
+    "manager": {
+      "name": "wazuh-server"
+    },
+    "data": {
+      "win": {
+        "eventdata": {
+          "messageNumber": "1",
+          "messageTotal": "1",
+          "scriptBlockText": "$null = secedit /export /cfg $env:temp/secexport.cfg; $(gc $env:temp/secexport.cfg | Select-String \"LSAAnonymousNameLookup\").ToString().Split(\"=\")[1].Trim()",
+          "scriptBlockId": "8776fde7-dcbd-421c-afeb-d9decdb4e33a"
+        },
+        "system": {
+          "eventID": "4104",
+          "keywords": "0x0",
+          "providerGuid": "{a0c1853b-5c40-4b15-8766-3cf1c58f985a}",
+          "level": "5",
+          "channel": "Microsoft-Windows-PowerShell/Operational",
+          "opcode": "15",
+          "version": "1",
+          "systemTime": "2026-12-03T21:52:51.6600400Z",
+          "eventRecordID": "22612",
+          "threadID": "3160",
+          "computer": "dc01.lab.local",
+          "task": "2",
+          "processID": "6660",
+          "severityValue": "VERBOSE",
+          "providerName": "Microsoft-Windows-PowerShell"
+        }
+      }
+    },
+    "rule": {
+      "firedtimes": 10,
+      "mail": false,
+      "level": 4,
+      "description": "Powershell script querying system environment variables",
+      "groups": [
+        "windows",
+        "powershell"
+      ],
+      "mitre": {
+        "technique": [
+          "System Information Discovery"
+        ],
+        "id": [
+          "T1082"
+        ],
+        "tactic": [
+          "Discovery"
+        ]
+      },
+      "id": "91816"
+    },
+    "location": "EventChannel",
+    "decoder": {
+      "name": "windows_eventchannel"
+    },
+    "timestamp": "2026-12-03T21:52:51.558+0000"
+  }
+}
